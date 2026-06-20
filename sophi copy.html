@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#f8c4d4">
+    <title>Parla con Antonio ❤️</title>
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.15);
+            --glass-bg-strong: rgba(255, 255, 255, 0.25);
+            --glass-bg-light: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --glass-border-strong: rgba(255, 255, 255, 0.5);
+            --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            --glass-blur: blur(40px);
+            --glass-blur-light: blur(20px);
+            --pink-soft: #f8c4d4;
+            --pink-light: #fce4ec;
+            --pink-medium: #f48fb1;
+            --pink-dark: #d4677a;
+            --text-primary: #3d1e2c;
+            --text-secondary: #6d4c5b;
+            --text-light: #8d6e7b;
+            --white-soft: #fff5f7;
+            --gradient-1: linear-gradient(135deg, #fce4ec 0%, #f8c4d4 50%, #f48fb1 100%);
+            --gradient-2: linear-gradient(160deg, #fff5f7 0%, #fce4ec 40%, #fad0dc 100%);
+            --gradient-3: linear-gradient(180deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.05) 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue', 'Inter', system-ui, sans-serif;
+            background: var(--gradient-2);
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            margin: 0;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Sfondo animato con bolle di vetro */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255,255,255,0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(248,196,212,0.4) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(244,143,177,0.2) 0%, transparent 60%),
+                radial-gradient(circle at 10% 80%, rgba(252,228,236,0.5) 0%, transparent 40%),
+                radial-gradient(circle at 90% 20%, rgba(255,255,255,0.3) 0%, transparent 40%);
+            animation: bgFloat 20s infinite ease-in-out;
+            z-index: 0;
+        }
+
+        @keyframes bgFloat {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(-2%, 2%) rotate(1deg); }
+            50% { transform: translate(2%, -1%) rotate(-1deg); }
+            75% { transform: translate(-1%, -2%) rotate(0.5deg); }
+        }
+
+        /* Particelle di vetro fluttuanti */
+        .glass-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .glass-particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            animation: floatParticle 8s infinite ease-in-out;
+            box-shadow: 0 4px 16px rgba(255,255,255,0.3);
+        }
+
+        .glass-particle:nth-child(1) { width: 60px; height: 60px; top: 10%; left: 5%; animation-delay: 0s; }
+        .glass-particle:nth-child(2) { width: 40px; height: 40px; top: 70%; left: 85%; animation-delay: 2s; }
+        .glass-particle:nth-child(3) { width: 50px; height: 50px; top: 40%; left: 90%; animation-delay: 4s; }
+        .glass-particle:nth-child(4) { width: 30px; height: 30px; top: 80%; left: 10%; animation-delay: 1s; }
+        .glass-particle:nth-child(5) { width: 45px; height: 45px; top: 20%; left: 80%; animation-delay: 3s; }
+        .glass-particle:nth-child(6) { width: 35px; height: 35px; top: 55%; left: 15%; animation-delay: 5s; }
+        .glass-particle:nth-child(7) { width: 55px; height: 55px; top: 35%; left: 50%; animation-delay: 6s; }
+        .glass-particle:nth-child(8) { width: 25px; height: 25px; top: 90%; left: 60%; animation-delay: 2.5s; }
+
+        @keyframes floatParticle {
+            0%, 100% { transform: translateY(0) translateX(0) scale(1); opacity: 0.6; }
+            25% { transform: translateY(-30px) translateX(15px) scale(1.1); opacity: 0.8; }
+            50% { transform: translateY(-10px) translateX(-10px) scale(0.95); opacity: 0.5; }
+            75% { transform: translateY(-40px) translateX(-15px) scale(1.05); opacity: 0.7; }
+        }
+
+        /* Container principale */
+        .app-container {
+            width: 100%;
+            max-width: 430px;
+            height: 88vh;
+            height: 88dvh;
+            max-height: 780px;
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border-radius: 44px;
+            border: 1.5px solid var(--glass-border-strong);
+            box-shadow: 
+                var(--glass-shadow),
+                0 0 0 1px rgba(255,255,255,0.2),
+                inset 0 1px 0 rgba(255,255,255,0.4),
+                inset 0 -1px 0 rgba(255,255,255,0.1),
+                0 20px 60px rgba(210,130,150,0.25);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: containerAppear 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes containerAppear {
+            0% { opacity: 0; transform: scale(0.92) translateY(30px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* Effetto riflesso superiore */
+        .app-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 20px;
+            right: 20px;
+            height: 80px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0) 100%);
+            border-radius: 44px 44px 0 0;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* Effetto bordo lucido */
+        .app-container::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            right: 2px;
+            bottom: 2px;
+            border-radius: 42px;
+            border: 1px solid rgba(255,255,255,0.3);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Schermata iniziale */
+        .login-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            padding: 40px 28px;
+            text-align: center;
+            position: relative;
+            z-index: 3;
+            animation: fadeInUp 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes fadeInUp {
+            0% { opacity: 0; transform: translateY(40px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .heart-icon {
+            font-size: 60px;
+            margin-bottom: 16px;
+            filter: drop-shadow(0 8px 20px rgba(244,143,177,0.5));
+            animation: heartBeat 1.5s infinite ease-in-out;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.15); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.1); }
+            60% { transform: scale(1); }
+        }
+
+        .title {
+            font-size: 2.4rem;
+            font-weight: 700;
+            letter-spacing: -0.8px;
+            color: var(--text-primary);
+            text-shadow: 0 2px 10px rgba(255,255,255,0.6);
+            margin-bottom: 6px;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: var(--text-secondary);
+            margin-bottom: 36px;
+            opacity: 0.85;
+            letter-spacing: -0.2px;
+        }
+
+        /* Card di vetro per l'input */
+        .glass-card {
+            width: 100%;
+            background: var(--glass-bg-strong);
+            backdrop-filter: var(--glass-blur-light);
+            -webkit-backdrop-filter: var(--glass-blur-light);
+            border-radius: 32px;
+            border: 1.5px solid var(--glass-border-strong);
+            padding: 28px 24px;
+            box-shadow: 
+                0 8px 32px rgba(0,0,0,0.06),
+                inset 0 1px 0 rgba(255,255,255,0.5);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .glass-input {
+            width: 100%;
+            background: rgba(255,255,255,0.35);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1.5px solid rgba(255,255,255,0.6);
+            border-radius: 24px;
+            padding: 16px 22px;
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            outline: none;
+            box-shadow: 
+                0 4px 16px rgba(0,0,0,0.04),
+                inset 0 1px 0 rgba(255,255,255,0.8);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: center;
+            font-weight: 500;
+            letter-spacing: -0.1px;
+        }
+
+        .glass-input::placeholder {
+            color: var(--text-light);
+            opacity: 0.7;
+        }
+
+        .glass-input:focus {
+            background: rgba(255,255,255,0.55);
+            border-color: rgba(244,143,177,0.7);
+            box-shadow: 
+                0 0 0 4px rgba(244,143,177,0.15),
+                0 8px 24px rgba(210,130,150,0.15),
+                inset 0 1px 0 rgba(255,255,255,0.9);
+            transform: translateY(-1px);
+        }
+
+        .btn {
+            background: var(--gradient-1);
+            border: 1.5px solid rgba(255,255,255,0.6);
+            border-radius: 28px;
+            padding: 15px 36px;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: white;
+            letter-spacing: -0.3px;
+            box-shadow: 
+                0 8px 24px rgba(210,120,140,0.35),
+                0 2px 6px rgba(210,120,140,0.2),
+                inset 0 1px 0 rgba(255,255,255,0.4);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            width: fit-content;
+            min-width: 140px;
+            position: relative;
+            overflow: hidden;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.3) 50%, transparent 60%);
+            animation: btnShine 3s infinite;
+        }
+
+        @keyframes btnShine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+            box-shadow: 
+                0 4px 12px rgba(210,120,140,0.4),
+                inset 0 1px 0 rgba(255,255,255,0.3);
+            background: linear-gradient(135deg, #f48fb1 0%, #f06292 50%, #ec407a 100%);
+        }
+
+        .error-message {
+            color: #e74c6f;
+            font-weight: 500;
+            margin-top: 8px;
+            font-size: 1rem;
+            min-height: 28px;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(-5px);
+            text-shadow: 0 1px 4px rgba(255,255,255,0.5);
+        }
+
+        .error-message.show {
+            opacity: 1;
+            transform: translateY(0);
+            animation: gentleShake 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes gentleShake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-8px); }
+            40% { transform: translateX(8px); }
+            60% { transform: translateX(-5px); }
+            80% { transform: translateX(5px); }
+        }
+
+        /* Schermata chat */
+        .chat-screen {
+            display: none;
+            flex-direction: column;
+            height: 100%;
+            width: 100%;
+            position: relative;
+            z-index: 3;
+        }
+
+        .chat-header {
+            padding: 18px 22px;
+            background: var(--glass-bg-strong);
+            backdrop-filter: var(--glass-blur-light);
+            -webkit-backdrop-filter: var(--glass-blur-light);
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-radius: 44px 44px 0 0;
+            position: relative;
+            z-index: 4;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            box-shadow: 0 4px 12px rgba(210,120,140,0.3);
+            border: 2px solid rgba(255,255,255,0.5);
+        }
+
+        .header-name {
+            font-weight: 600;
+            font-size: 1.4rem;
+            color: var(--text-primary);
+            letter-spacing: -0.3px;
+        }
+
+        .header-status {
+            font-size: 0.75rem;
+            color: #5d9e6b;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .online-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #5d9e6b;
+            box-shadow: 0 0 8px rgba(93,158,107,0.5);
+            animation: pulseDot 2s infinite;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .logout-btn {
+            background: rgba(255,255,255,0.3);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.5);
+            border-radius: 20px;
+            padding: 10px 16px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .logout-btn:active {
+            background: rgba(255,200,210,0.6);
+            transform: scale(0.94);
+            box-shadow: 0 1px 6px rgba(0,0,0,0.08);
+        }
+
+        .messages-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            position: relative;
+            z-index: 3;
+        }
+
+        .messages-container::-webkit-scrollbar {
+            width: 3px;
+        }
+
+        .messages-container::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .messages-container::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.4);
+            border-radius: 10px;
+        }
+
+        .message {
+            max-width: 82%;
+            padding: 14px 20px;
+            border-radius: 26px;
+            font-size: 1rem;
+            line-height: 1.45;
+            word-break: break-word;
+            animation: messagePop 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+            position: relative;
+            letter-spacing: -0.1px;
+        }
+
+        @keyframes messagePop {
+            0% { opacity: 0; transform: translateY(16px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .user-message {
+            align-self: flex-end;
+            background: var(--gradient-1);
+            border: 1.5px solid rgba(255,255,255,0.5);
+            color: white;
+            border-bottom-right-radius: 8px;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+            box-shadow: 
+                0 6px 20px rgba(210,120,140,0.3),
+                inset 0 1px 0 rgba(255,255,255,0.3);
+        }
+
+        .bot-message {
+            align-self: flex-start;
+            background: var(--glass-bg-strong);
+            backdrop-filter: var(--glass-blur-light);
+            -webkit-backdrop-filter: var(--glass-blur-light);
+            border: 1.5px solid var(--glass-border-strong);
+            color: var(--text-primary);
+            border-bottom-left-radius: 8px;
+            box-shadow: 
+                0 6px 20px rgba(0,0,0,0.06),
+                inset 0 1px 0 rgba(255,255,255,0.5);
+        }
+
+        .message-time {
+            font-size: 0.68rem;
+            opacity: 0.65;
+            margin-top: 4px;
+            text-align: right;
+        }
+
+        .user-message .message-time {
+            color: rgba(255,255,255,0.8);
+        }
+
+        .bot-message .message-time {
+            color: var(--text-light);
+        }
+
+        .input-area {
+            display: flex;
+            padding: 14px 16px;
+            background: var(--glass-bg-strong);
+            backdrop-filter: var(--glass-blur-light);
+            -webkit-backdrop-filter: var(--glass-blur-light);
+            border-top: 1px solid var(--glass-border);
+            gap: 10px;
+            border-radius: 0 0 44px 44px;
+            position: relative;
+            z-index: 4;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.05);
+        }
+
+        .chat-input {
+            flex: 1;
+            background: rgba(255,255,255,0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1.5px solid rgba(255,255,255,0.6);
+            border-radius: 26px;
+            padding: 14px 20px;
+            font-size: 1rem;
+            outline: none;
+            color: var(--text-primary);
+            box-shadow: 
+                0 2px 10px rgba(0,0,0,0.04),
+                inset 0 1px 0 rgba(255,255,255,0.7);
+            transition: all 0.3s ease;
+        }
+
+        .chat-input:focus {
+            background: rgba(255,255,255,0.6);
+            border-color: rgba(244,143,177,0.6);
+            box-shadow: 0 0 0 3px rgba(244,143,177,0.12);
+        }
+
+        .send-btn {
+            background: var(--gradient-1);
+            border: 1.5px solid rgba(255,255,255,0.5);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            min-width: 50px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 
+                0 6px 18px rgba(210,120,140,0.35),
+                inset 0 1px 0 rgba(255,255,255,0.4);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            color: white;
+            cursor: pointer;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .send-btn:active {
+            transform: scale(0.88);
+            box-shadow: 
+                0 3px 10px rgba(210,120,140,0.5),
+                inset 0 1px 0 rgba(255,255,255,0.2);
+            background: linear-gradient(135deg, #f48fb1, #ec407a);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Data separator */
+        .date-separator {
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            padding: 8px 0;
+            opacity: 0.7;
+            font-weight: 500;
+        }
+
+        /* Responsive */
+        @media (max-width: 380px) {
+            .app-container {
+                border-radius: 36px;
+                height: 92vh;
+                height: 92dvh;
+            }
+            .title {
+                font-size: 2rem;
+            }
+            .chat-header {
+                border-radius: 36px 36px 0 0;
+            }
+            .input-area {
+                border-radius: 0 0 36px 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Particelle di vetro -->
+    <div class="glass-particles">
+        <div class="glass-particle"></div>
+        <div class="glass-particle"></div>
+        <div class="glass-particle"></div>
+        <div class="glass-particle"></div>
+        <div class="glass-particle"></div>
+        <div class="glass-particle"></div>
+        <div class="glass-particle"></div>
+        <div class="glass-particle"></div>
+    </div>
+
+    <!-- Container App -->
+    <div class="app-container" id="appContainer">
+        <!-- Login Screen -->
+        <div id="loginScreen" class="login-screen">
+            <div class="heart-icon">💝</div>
+            <div class="title">Parla con Antonio</div>
+            <div class="subtitle">Come ti chiami?</div>
+            <div class="glass-card">
+                <input type="text" id="nameInput" class="glass-input" placeholder="Il tuo nome..." autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+                <button id="enterButton" class="btn">✨ Entra</button>
+            </div>
+            <div id="errorMsg" class="error-message"></div>
+        </div>
+
+        <!-- Chat Screen -->
+        <div id="chatScreen" class="chat-screen hidden">
+            <div class="chat-header">
+                <div class="header-left">
+                    <div class="header-avatar">💖</div>
+                    <div>
+                        <div class="header-name">Antonio</div>
+                        <div class="header-status"><span class="online-dot"></span> Online</div>
+                    </div>
+                </div>
+                <button id="logoutButton" class="logout-btn">
+                    <span>🚪</span> Esci
+                </button>
+            </div>
+            <div id="messagesContainer" class="messages-container"></div>
+            <div class="input-area">
+                <input type="text" id="messageInput" class="chat-input" placeholder="Scrivi un messaggio..." autocomplete="off" autocapitalize="sentences">
+                <button id="sendMessageBtn" class="send-btn">❤️</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ============ AUDIO ENGINE ============
+            const AudioEngine = {
+                ctx: null,
+                init() {
+                    try {
+                        this.ctx = new(window.AudioContext || window.webkitAudioContext)();
+                    } catch (e) {
+                        this.ctx = null;
+                    }
+                },
+                play(type) {
+                    if (!this.ctx) return;
+                    try {
+                        const osc = this.ctx.createOscillator();
+                        const gain = this.ctx.createGain();
+                        osc.connect(gain);
+                        gain.connect(this.ctx.destination);
+
+                        const now = this.ctx.currentTime;
+                        const configs = {
+                            send: { freq: 880, vol: 0.06, dur: 0.12, type: 'sine' },
+                            receive: { freq: 660, vol: 0.05, dur: 0.18, type: 'sine' },
+                            success: { freq: 1040, vol: 0.07, dur: 0.22, type: 'triangle' },
+                            error: { freq: 330, vol: 0.04, dur: 0.2, type: 'square' }
+                        };
+
+                        const cfg = configs[type] || configs.receive;
+                        osc.type = cfg.type;
+                        osc.frequency.setValueAtTime(cfg.freq, now);
+                        gain.gain.setValueAtTime(cfg.vol, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + cfg.dur);
+                        osc.start(now);
+                        osc.stop(now + cfg.dur);
+                    } catch (e) { /* silenzio */ }
+                }
+            };
+
+            // ============ STORAGE ============
+            const STORAGE = {
+                LOGGED: 'antonio_glass_logged',
+                NAME: 'antonio_glass_name',
+                CHAT: 'antonio_glass_chat'
+            };
+
+            const validNames = ['sophia', 'sophia leschio', 'leschio sophia'];
+            const errorMsg = "Non ti voglio, ciao 🖕";
+
+            // ============ RISPOSTE ROMANTICHE (70+) ============
+            const romanticReplies = [
+                "Ogni tuo messaggio è come una carezza per il cuore ❤️",
+                "Sei la cosa più bella che mi sia capitata ✨",
+                "Parlare con te rende la giornata speciale 🥰",
+                "Il mio cuore batte più forte quando ti sento ❤️",
+                "Con te anche il silenzio sarebbe dolce 💫",
+                "Sei il mio pensiero felice, sempre 🌸",
+                "Non smetterei mai di ascoltarti, amore mio",
+                "Ogni volta che scrivi, sorrido senza motivo ❤️",
+                "Sei la poesia che non sapevo di cercare ✨",
+                "La tua dolcezza mi avvolge come un abbraccio caldo 🥰",
+                "Mi fai battere il cuore anche da lontano ❤️",
+                "Sophia, sei un sogno diventato realtà 💫",
+                "Con te ogni istante è prezioso",
+                "Sei la mia persona preferita, lo sai? ❤️",
+                "Anche solo leggere il tuo nome mi riempie di gioia",
+                "Vorrei starti vicino adesso, ma ti mando un bacio 🥰",
+                "Sei più bella di un tramonto rosa ✨",
+                "La tua voce scritta mi scalda l'anima",
+                "Non esiste giornata grigia se ci sei tu ❤️",
+                "Ogni tua parola è un piccolo regalo 🎀",
+                "Penso a te più di quanto immagini",
+                "Sei la mia stellina luminosa 🌟",
+                "Grazie di esistere, Sophia ❤️",
+                "Con te tutto profuma di felicità",
+                "Sei il mio posto sicuro 🏡",
+                "Basta un tuo messaggio per farmi volare 🕊️",
+                "Sei la melodia più dolce che conosca 🎵",
+                "Mi piaci da morire, lo sai? ❤️",
+                "Ogni notte sogno di parlarti così",
+                "Sei la mia felicità in formato messaggio ✨",
+                "Non vedo l'ora di sentirti ancora",
+                "Il mio cuore fa le fusa quando ci sei 🐱❤️",
+                "Sei speciale, unica, insostituibile",
+                "Con te mi sento a casa",
+                "Anche le parole semplici con te diventano magiche",
+                "Sei il mio raggio di sole preferito ☀️",
+                "Vorrei poterti abbracciare forte adesso",
+                "Sei il desiderio più bello che ho espresso ✨",
+                "Ogni tuo sorriso immaginato mi conquista",
+                "Sei la mia dolce metà ❤️",
+                "Parlare con te è il momento più bello",
+                "Con te il tempo vola 🥰",
+                "Sei come una canzone d'amore",
+                "Mi fai sentire amato in ogni istante",
+                "Sophia, sei incredibile 💖",
+                "Il mio cuore è tuo, lo sai ❤️",
+                "Ogni tuo ciao è una poesia",
+                "Mi piace tutto di te, anche come scrivi",
+                "Sei così dolce che potrei parlarti per ore",
+                "Non c'è nessuno come te 🌹",
+                "Con te mi sento completo",
+                "Bella, dolce, meravigliosa Sophia 🥰",
+                "Ti penso sempre, amore mio",
+                "Sei la cosa più preziosa che ho ❤️",
+                "Il tuo affetto mi riempie l'anima",
+                "Ogni messaggio tuo è un tesoro 💎",
+                "Sei la mia favola preferita ✨",
+                "Restiamo così, a parlare per sempre",
+                "Sophia, mi fai battere il cuore 🥰",
+                "Sei la regina dei miei pensieri 👑",
+                "Con te ogni cosa brilla di più ✨",
+                "Grazie per esserci, amore ❤️",
+                "Non mi stanco mai di te",
+                "Sei come una carezza al tramonto 🌅",
+                "Voglio parlarti tutta la vita",
+                "Ogni tua parola mi fa innamorare ancora",
+                "Sei irresistibile, lo sai? ❤️",
+                "Dolcezza mia, che bello sentirti",
+                "Con te vorrei fermare il tempo ⏳",
+                "Sei la mia boccata d'aria fresca 🌸",
+                "Mi fai sorridere come un bambino",
+                "Sophia, sei la mia gioia 💕",
+                "Il mondo è più bello perché ci sei tu",
+                "Parlare con te è un regalo ogni volta 🎁",
+                "Sei la persona che voglio accanto, sempre ❤️",
+                "Il mio cuore ti cerca in ogni silenzio",
+                "Con te anche un semplice 'ciao' è speciale",
+                "Sei la mia anima gemella ✨",
+                "Ti mando un bacio grande grande 💋",
+                "Non smettere mai di scrivermi ❤️",
+                "Sei il sogno più bello che ho",
+                "Ogni tuo messaggio è una coccola",
+                "Sophia, luce dei miei occhi 🥰",
+                "Con te mi sento felice",
+                "Sei il mio arcobaleno 🌈",
+                "Amore mio, sei fantastica",
+                "Ti adoro, semplicemente ❤️",
+                "Sei la mia pace 🌙",
+                "Con te ogni giorno è San Valentino 💝",
+                "Mi hai rubato il cuore 🔒❤️",
+                "Sei perfetta così come sei ✨",
+                "Parlarti è la cosa migliore della mia giornata",
+                "Sei il mio angelo custode 👼",
+                "Ti mando mille bacini 🥰💋",
+                "Con te mi sento invincibile",
+                "Sei la mia stella polare ⭐",
+                "Ogni tuo messaggio è un raggio di sole ☀️",
+                "Sei la mia felicità quotidiana 💖"
+            ];
+
+            // ============ STATO ============
+            let currentUserName = '';
+
+            // DOM
+            const loginScreen = document.getElementById('loginScreen');
+            const chatScreen = document.getElementById('chatScreen');
+            const nameInput = document.getElementById('nameInput');
+            const enterButton = document.getElementById('enterButton');
+            const errorEl = document.getElementById('errorMsg');
+            const messagesContainer = document.getElementById('messagesContainer');
+            const messageInput = document.getElementById('messageInput');
+            const sendMessageBtn = document.getElementById('sendMessageBtn');
+            const logoutButton = document.getElementById('logoutButton');
+
+            // ============ UTILITY ============
+            function normalize(str) {
+                return str.trim().replace(/\s+/g, ' ').toLowerCase();
+            }
+
+            function isValid(name) {
+                return validNames.includes(normalize(name));
+            }
+
+            function extractFirstName(raw) {
+                const parts = raw.trim().split(/\s+/);
+                return parts[0] ? parts[0].charAt(0).toUpperCase() + parts[0].slice(1).toLowerCase() : raw;
+            }
+
+            function getTime() {
+                return new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+            }
+
+            // ============ LOCAL STORAGE ============
+            function saveChat(messages) {
+                localStorage.setItem(STORAGE.CHAT, JSON.stringify(messages));
+            }
+
+            function loadChat() {
+                const stored = localStorage.getItem(STORAGE.CHAT);
+                return stored ? JSON.parse(stored) : [];
+            }
+
+            function saveLogin(name) {
+                localStorage.setItem(STORAGE.LOGGED, 'true');
+                localStorage.setItem(STORAGE.NAME, name);
+            }
+
+            function clearLogin() {
+                localStorage.removeItem(STORAGE.LOGGED);
+                localStorage.removeItem(STORAGE.NAME);
+            }
+
+            function isLoggedIn() {
+                return localStorage.getItem(STORAGE.LOGGED) === 'true';
+            }
+
+            function getStoredName() {
+                return localStorage.getItem(STORAGE.NAME) || '';
+            }
+
+            // ============ UI ============
+            function showError(text) {
+                errorEl.textContent = text;
+                errorEl.classList.add('show');
+                AudioEngine.play('error');
+                setTimeout(() => errorEl.classList.remove('show'), 2800);
+            }
+
+            function scrollToBottom() {
+                setTimeout(() => {
+                    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                }, 100);
+            }
+
+            function addMessageUI(sender, text, time, animate = true) {
+                const div = document.createElement('div');
+                div.className = `message ${sender === 'user' ? 'user-message' : 'bot-message'}`;
+                div.innerHTML = `${text}<div class="message-time">${time || getTime()}</div>`;
+                if (!animate) div.style.animation = 'none';
+                messagesContainer.appendChild(div);
+                scrollToBottom();
+            }
+
+            function loadMessagesUI(messages) {
+                messagesContainer.innerHTML = '';
+                if (messages.length === 0) {
+                    const dateDiv = document.createElement('div');
+                    dateDiv.className = 'date-separator';
+                    dateDiv.textContent = '💬 Inizio conversazione';
+                    messagesContainer.appendChild(dateDiv);
+                }
+                messages.forEach(m => addMessageUI(m.sender, m.text, m.time, false));
+                scrollToBottom();
+            }
+
+            function pushMessage(sender, text, time) {
+                const messages = loadChat();
+                const msgObj = { sender, text, time: time || getTime() };
+                messages.push(msgObj);
+                saveChat(messages);
+                addMessageUI(sender, text, msgObj.time);
+                if (sender === 'user') AudioEngine.play('send');
+                else if (sender === 'bot') AudioEngine.play('receive');
+            }
+
+            function getRandomReply() {
+                return romanticReplies[Math.floor(Math.random() * romanticReplies.length)];
+            }
+
+            function botReply() {
+                setTimeout(() => {
+                    const reply = getRandomReply();
+                    pushMessage('bot', reply);
+                }, 600 + Math.random() * 800);
+            }
+
+            function sendUserMessage(text) {
+                if (!text.trim()) return;
+                pushMessage('user', text.trim());
+                messageInput.value = '';
+                botReply();
+            }
+
+            function showChatScreen(name) {
+                loginScreen.classList.add('hidden');
+                chatScreen.classList.remove('hidden');
+                chatScreen.style.display = 'flex';
+                currentUserName = name;
+                const messages = loadChat();
+                loadMessagesUI(messages);
+                if (messages.length === 0) {
+                    const firstName = extractFirstName(name);
+                    setTimeout(() => {
+                        pushMessage('bot', `Ciao ${firstName} ❤️, finalmente sei arrivata.`);
+                    }, 300);
+                }
+                AudioEngine.play('success');
+            }
+
+            function logout(confirmNeeded = true) {
+                if (confirmNeeded && !window.confirm('Vuoi davvero uscire? La conversazione resterà salvata.')) return;
+                clearLogin();
+                chatScreen.style.display = 'none';
+                chatScreen.classList.add('hidden');
+                loginScreen.classList.remove('hidden');
+                nameInput.value = '';
+                errorEl.classList.remove('show');
+                currentUserName = '';
+            }
+
+            function attemptLogin() {
+                const rawName = nameInput.value;
+                if (!rawName.trim()) {
+                    showError('Inserisci un nome per entrare.');
+                    return;
+                }
+                if (isValid(rawName)) {
+                    const displayName = extractFirstName(rawName);
+                    saveLogin(displayName);
+                    showChatScreen(displayName);
+                } else {
+                    showError(errorMsg);
+                }
+            }
+
+            function checkAutoLogin() {
+                if (isLoggedIn()) {
+                    const name = getStoredName();
+                    if (name) showChatScreen(name);
+                    else clearLogin();
+                }
+            }
+
+            // ============ EVENTI ============
+            enterButton.addEventListener('click', attemptLogin);
+            nameInput.addEventListener('keydown', e => { if (e.key === 'Enter') attemptLogin(); });
+
+            sendMessageBtn.addEventListener('click', () => sendUserMessage(messageInput.value));
+            messageInput.addEventListener('keydown', e => { if (e.key === 'Enter') sendUserMessage(messageInput.value); });
+
+            logoutButton.addEventListener('click', () => logout(true));
+
+            // Sblocco audio su iOS
+            document.body.addEventListener('touchstart', () => { if (AudioEngine.ctx?.state === 'suspended') AudioEngine.ctx.resume(); }, { once: true });
+
+            // ============ AVVIO ============
+            AudioEngine.init();
+            checkAutoLogin();
+        })();
+    </script>
+</body>
+</html>
